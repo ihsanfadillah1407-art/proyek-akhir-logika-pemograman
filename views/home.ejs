@@ -1,0 +1,49 @@
+<div class="app-hero p-4 p-md-5 bg-white border shadow-sm">
+  <div class="row align-items-center g-4">
+    <div class="col-12 col-lg-7">
+      <h1 class="display-6 fw-semibold mb-2">Dashboard Produk</h1>
+      <p class="text-muted mb-4">
+        Kelola data produk (CRUD) dan lihat rekomendasi otomatis memakai normalisasi + weighted score.
+      </p>
+      <div class="d-flex gap-2 flex-wrap">
+        <a class="btn btn-primary" href="/products">Lihat Produk</a>
+        <a class="btn btn-outline-primary" href="/products/new">Tambah Produk</a>
+        <a class="btn btn-outline-success" href="/recommend">Lihat Rekomendasi</a>
+      </div>
+    </div>
+    <div class="col-12 col-lg-5">
+      <div class="row g-3">
+        <div class="col-6">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <div class="text-muted small">Total Kategori</div>
+              <div class="fs-2 fw-semibold"><%= totalCategories %></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <div class="text-muted small">Total Produk</div>
+              <div class="fs-2 fw-semibold"><%= totalProducts %></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <div class="fw-semibold mb-2">Fitur yang terpenuhi</div>
+              <ul class="mb-0 text-muted">
+                <li>OOP + inheritance (WeightedScorer extends BaseScorer)</li>
+                <li>Algoritma: normalisasi + weighted score</li>
+                <li>Async: Sequelize query + write file logs/recommendation.json</li>
+                <li>EJS + layout</li>
+                <li>Relasi Sequelize: Category 1..* Product + CRUD Product</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

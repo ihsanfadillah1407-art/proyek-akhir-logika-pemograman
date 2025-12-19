@@ -1,0 +1,59 @@
+{
+  "generatedAt": "2025-12-19T04:32:54.464Z",
+  "ranked": [
+    {
+      "id": 3,
+      "name": "Cokelat",
+      "category": "Makanan",
+      "price": 25000,
+      "rating": 4.8,
+      "stock": 50,
+      "score": 0.9852
+    },
+    {
+      "id": 4,
+      "name": "nasi",
+      "category": "Makanan",
+      "price": 5000,
+      "rating": 4.5,
+      "stock": 7,
+      "score": 0.5799
+    },
+    {
+      "id": 1,
+      "name": "Headphone",
+      "category": "Elektronik",
+      "price": 350000,
+      "rating": 4.5,
+      "stock": 20,
+      "score": 0.4296
+    },
+    {
+      "id": 6,
+      "name": "aqua",
+      "category": "Makanan",
+      "price": 3000,
+      "rating": 4,
+      "stock": 10,
+      "score": 0.35
+    },
+    {
+      "id": 5,
+      "name": "laptop",
+      "category": "Elektronik",
+      "price": 100000,
+      "rating": 4,
+      "stock": 2,
+      "score": 0.2349
+    },
+    {
+      "id": 2,
+      "name": "Rice Cooker",
+      "category": "Kebutuhan Rumah",
+      "price": 450000,
+      "rating": 4.2,
+      "stock": 10,
+      "score": 0.15
+    }
+  ]
+}

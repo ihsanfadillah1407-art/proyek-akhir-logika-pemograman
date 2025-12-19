@@ -1,0 +1,53 @@
+<div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+  <div>
+    <h2 class="mb-0">Hasil Rekomendasi</h2>
+    <div class="text-muted small">Normalisasi + weighted score</div>
+  </div>
+  <a class="btn btn-outline-secondary" href="/products">Kembali</a>
+</div>
+
+<div class="alert alert-info">
+  <div class="fw-semibold">Bobot</div>
+  <div class="small text-muted">price 0.3 (lebih murah lebih bagus), rating 0.4, stock 0.3</div>
+  <div class="small mt-1">Log tersimpan di <code>logs/recommendation.json</code> (async write file).</div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Rank</th>
+            <th>Nama</th>
+            <th>Kategori</th>
+            <th class="text-end">Harga</th>
+            <th>Rating</th>
+            <th>Stok</th>
+            <th class="text-end">Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% const fmt = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }); %>
+          <% ranked.forEach((p, idx) => { %>
+            <tr>
+              <td>
+                <% const top = idx === 0; %>
+                <span class="badge <%= top ? 'text-bg-success' : 'text-bg-secondary' %>"><%= idx + 1 %></span>
+              </td>
+              <td class="fw-semibold"><%= p.name %></td>
+              <td><span class="badge text-bg-secondary"><%= p.category %></span></td>
+              <td class="text-end"><%= fmt.format(p.price) %></td>
+              <td><span class="badge text-bg-primary"><%= p.rating %> / 5</span></td>
+              <td>
+                <% const low = Number(p.stock) <= 5; %>
+                <span class="badge <%= low ? 'text-bg-warning' : 'text-bg-success' %>"><%= p.stock %></span>
+              </td>
+              <td class="text-end"><span class="fw-semibold"><%= p.score %></span></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

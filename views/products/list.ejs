@@ -1,0 +1,60 @@
+<div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+  <div>
+    <h2 class="mb-0">Daftar Produk</h2>
+    <div class="text-muted small">Total: <%= products.length %> item</div>
+  </div>
+  <div class="d-flex gap-2">
+    <a class="btn btn-primary" href="/products/new">+ Tambah Produk</a>
+    <a class="btn btn-outline-success" href="/recommend">Lihat Rekomendasi</a>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover table-striped align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>ID</th>
+            <th>Nama</th>
+            <th>Kategori</th>
+            <th class="text-end">Harga</th>
+            <th>Rating</th>
+            <th>Stok</th>
+            <th class="text-end">Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% const fmt = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }); %>
+          <% products.forEach(p => { %>
+            <tr>
+              <td class="text-muted"><%= p.id %></td>
+              <td class="fw-semibold"><%= p.name %></td>
+              <td>
+                <span class="badge text-bg-secondary"><%= p.Category?.name ?? "-" %></span>
+              </td>
+              <td class="text-end"><%= fmt.format(p.price) %></td>
+              <td>
+                <span class="badge text-bg-primary"><%= p.rating %> / 5</span>
+              </td>
+              <td>
+                <% const low = Number(p.stock) <= 5; %>
+                <span class="badge <%= low ? 'text-bg-warning' : 'text-bg-success' %>">
+                  <%= p.stock %>
+                </span>
+              </td>
+              <td class="text-end">
+                <div class="d-inline-flex gap-2">
+                  <a class="btn btn-sm btn-outline-primary" href="/products/<%= p.id %>/edit">Edit</a>
+                  <form method="POST" action="/products/<%= p.id %>?_method=DELETE" class="d-inline">
+                    <button class="btn btn-sm btn-outline-danger" onclick="return confirm('Hapus produk ini?')">Hapus</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

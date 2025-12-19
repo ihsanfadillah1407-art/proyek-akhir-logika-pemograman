@@ -1,0 +1,55 @@
+<div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+  <div>
+    <h2 class="mb-0"><%= mode === "create" ? "Tambah Produk" : "Edit Produk" %></h2>
+    <div class="text-muted small">Isi data dengan lengkap, lalu simpan.</div>
+  </div>
+  <a class="btn btn-outline-secondary" href="/products">Kembali</a>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <form method="POST" action="<%= mode === 'create' ? '/products' : '/products/' + product.id + '?_method=PUT' %>">
+      <div class="row g-3">
+        <div class="col-12">
+          <label class="form-label">Nama</label>
+          <input class="form-control" required name="name" value="<%= product?.name ?? '' %>" placeholder="Contoh: Headphone" />
+        </div>
+
+        <div class="col-12 col-md-4">
+          <label class="form-label">Harga</label>
+          <div class="input-group">
+            <span class="input-group-text">Rp</span>
+            <input class="form-control" required type="number" min="0" step="1" name="price" value="<%= product?.price ?? 0 %>" />
+          </div>
+          <div class="form-text">Gunakan angka tanpa titik/koma.</div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <label class="form-label">Rating (0–5)</label>
+          <input class="form-control" required type="number" min="0" max="5" step="0.1" name="rating" value="<%= product?.rating ?? 0 %>" />
+        </div>
+
+        <div class="col-12 col-md-4">
+          <label class="form-label">Stok</label>
+          <input class="form-control" required type="number" min="0" step="1" name="stock" value="<%= product?.stock ?? 0 %>" />
+        </div>
+
+        <div class="col-12">
+          <label class="form-label">Kategori</label>
+          <select class="form-select" name="CategoryId" required>
+            <% categories.forEach(c => { %>
+              <option value="<%= c.id %>" <%= (product?.CategoryId === c.id) ? "selected" : "" %>>
+                <%= c.name %>
+              </option>
+            <% }) %>
+          </select>
+        </div>
+      </div>
+
+      <div class="d-flex gap-2 mt-4">
+        <button class="btn btn-primary" type="submit"><%= mode === "create" ? "Simpan" : "Update" %></button>
+        <a class="btn btn-outline-secondary" href="/products">Batal</a>
+      </div>
+    </form>
+  </div>
+</div>
